@@ -1,0 +1,150 @@
+@reference "tailwindcss";
+
+@keyframes art-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm transition-colors cursor-pointer;
+    --btn-hover-border: var(--text);
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+  }
+  .btn:not(:disabled):hover {
+    border-color: var(--btn-hover-border);
+    background: color-mix(in srgb, var(--btn-tint) 5%, var(--surface));
+  }
+  .btn:not(:disabled):active {
+    background: color-mix(in srgb, var(--btn-tint) 10%, var(--surface));
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed;
+    filter: grayscale(1);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .btn.art-primary,
+  .btn.art-warning,
+  .btn.art-success,
+  .btn.art-danger {
+    border-color: color-mix(in srgb, var(--art-accent) 45%, var(--border));
+    color: var(--art-accent);
+  }
+  .btn.art-primary:not(:disabled):hover,
+  .btn.art-warning:not(:disabled):hover,
+  .btn.art-success:not(:disabled):hover,
+  .btn.art-danger:not(:disabled):hover {
+    border-color: var(--art-accent);
+    background: color-mix(in srgb, var(--art-accent) 8%, var(--surface));
+  }
+  .btn.art-primary:not(:disabled):active,
+  .btn.art-warning:not(:disabled):active,
+  .btn.art-success:not(:disabled):active,
+  .btn.art-danger:not(:disabled):active {
+    background: color-mix(in srgb, var(--art-accent) 16%, var(--surface));
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm transition-colors cursor-pointer;
+    background: color-mix(in srgb, var(--btn-tint) 14%, var(--surface));
+    border-color: color-mix(in srgb, var(--btn-tint) 14%, var(--surface));
+    color: var(--text);
+    font-family: inherit;
+  }
+  .btn-primary:not(:disabled):hover {
+    background: color-mix(in srgb, var(--btn-tint) 22%, var(--surface));
+    border-color: color-mix(in srgb, var(--btn-tint) 22%, var(--surface));
+  }
+  .btn-primary:not(:disabled):active {
+    background: color-mix(in srgb, var(--btn-tint) 10%, var(--surface));
+    border-color: color-mix(in srgb, var(--btn-tint) 10%, var(--surface));
+  }
+  .btn-primary:disabled {
+    @apply cursor-not-allowed;
+    filter: grayscale(1);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .btn-primary.art-primary,
+  .btn-primary.art-warning,
+  .btn-primary.art-success,
+  .btn-primary.art-danger {
+    background: color-mix(in srgb, var(--art-accent) 82%, #000);
+    border-color: color-mix(in srgb, var(--art-accent) 82%, #000);
+    color: #fff;
+  }
+  .btn-primary.art-primary:not(:disabled):hover,
+  .btn-primary.art-warning:not(:disabled):hover,
+  .btn-primary.art-success:not(:disabled):hover,
+  .btn-primary.art-danger:not(:disabled):hover {
+    background: color-mix(in srgb, var(--art-accent) 72%, #000);
+    border-color: color-mix(in srgb, var(--art-accent) 72%, #000);
+    opacity: 1;
+  }
+  .btn-primary.art-primary:not(:disabled):active,
+  .btn-primary.art-warning:not(:disabled):active,
+  .btn-primary.art-success:not(:disabled):active,
+  .btn-primary.art-danger:not(:disabled):active {
+    background: color-mix(in srgb, var(--art-accent) 62%, #000);
+    border-color: color-mix(in srgb, var(--art-accent) 62%, #000);
+    opacity: 1;
+  }
+
+  .btn-ghost.art-primary,
+  .btn-ghost.art-warning,
+  .btn-ghost.art-success,
+  .btn-ghost.art-danger {
+    color: var(--art-accent);
+  }
+  .btn-ghost.art-primary:not(:disabled):hover,
+  .btn-ghost.art-warning:not(:disabled):hover,
+  .btn-ghost.art-success:not(:disabled):hover,
+  .btn-ghost.art-danger:not(:disabled):hover {
+    background: color-mix(in srgb, var(--art-accent) 10%, transparent);
+  }
+  .btn-ghost.art-primary:not(:disabled):active,
+  .btn-ghost.art-warning:not(:disabled):active,
+  .btn-ghost.art-success:not(:disabled):active,
+  .btn-ghost.art-danger:not(:disabled):active {
+    background: color-mix(in srgb, var(--art-accent) 22%, transparent);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 bg-transparent border border-transparent px-4 py-2 text-sm rounded-lg cursor-pointer transition-colors;
+    color: inherit;
+    font-family: inherit;
+  }
+  .btn-ghost:not(:disabled):hover {
+    background: var(--btn-ghost-hover);
+  }
+  .btn-ghost:not(:disabled):active {
+    background: var(--btn-ghost-press);
+  }
+  .btn-ghost:disabled {
+    @apply cursor-not-allowed;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .art-btn--sm {
+    @apply px-3 py-1 text-xs;
+  }
+  .art-btn--lg {
+    @apply px-5 py-2.5 text-base;
+  }
+
+  .art-blur-overlay {
+    @apply absolute inset-0 flex flex-col items-center justify-center gap-4 text-center;
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    backdrop-filter: blur(4px);
+    animation: art-fade-in 0.2s ease;
+  }
+}

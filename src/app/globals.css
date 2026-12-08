@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+/* ==== Theme tokens ==== */
+:root {
+  color-scheme: dark;
+
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --border: #333;
+  --text: #f1f1f1;
+  --text-muted: #aaa;
+
+  --primary: #f08a1c;
+  --art-primary: #f08a1c;
+  --art-warning: oklch(75% 0.18 85);
+  --art-success: oklch(68% 0.19 145);
+  --art-danger: oklch(62% 0.22 25);
+
+  --art-accent: var(--art-primary);
+
+  --btn-tint: white;
+  --btn-ghost-hover: rgb(255 255 255 / 0.12);
+  --btn-ghost-press: rgb(255 255 255 / 0.18);
+}
+
+.art-primary {
+  --art-accent: var(--art-primary);
+}
+.art-warning {
+  --art-accent: var(--art-warning);
+}
+.art-success {
+  --art-accent: var(--art-success);
+}
+.art-danger {
+  --art-accent: var(--art-danger);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+body {
+  @apply min-h-screen leading-normal;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
